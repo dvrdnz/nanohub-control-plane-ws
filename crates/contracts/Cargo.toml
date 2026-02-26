@@ -1,0 +1,8 @@
+[package]
+name = "nh-contracts"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "nh_contracts"
+path = "src/lib.rs"

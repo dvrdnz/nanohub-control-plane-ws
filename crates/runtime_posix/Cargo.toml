@@ -1,0 +1,12 @@
+[package]
+name = "nh-runtime-posix"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "nh_runtime_posix"
+path = "src/lib.rs"
+
+[dependencies]
+nh-contracts = { path = "../contracts" }
+nh-executor-core = { path = "../executor_core_std" }

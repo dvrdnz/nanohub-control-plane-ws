@@ -1,0 +1,15 @@
+[package]
+name = "nh-control-plane-app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+nh-contracts = { path = "../../crates/contracts" }
+nh-evidence-core = { path = "../../crates/evidence_core_no_std" }
+nh-policy-core = { path = "../../crates/policy_core_no_std" }
+nh-planner-core = { path = "../../crates/planner_core_no_std" }
+nh-reconcile-core = { path = "../../crates/reconcile_core" }
+nh-executor-core = { path = "../../crates/executor_core_std" }
+nh-runtime-posix = { path = "../../crates/runtime_posix" }
+nh-runtime-python = { path = "../../crates/runtime_python" }
+nh-runtime-shell = { path = "../../crates/runtime_shell" }

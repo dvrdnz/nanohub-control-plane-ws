@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/contracts",
+  "crates/evidence_core_no_std",
+  "crates/policy_core_no_std",
+  "crates/planner_core_no_std",
+  "crates/reconcile_core",
+  "crates/executor_core_std",
+  "crates/runtime_posix",
+  "crates/runtime_python",
+  "crates/runtime_shell",
+  "apps/control_plane_app",
+]
+default-members = ["apps/control_plane_app"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"

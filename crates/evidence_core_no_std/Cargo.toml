@@ -1,0 +1,11 @@
+[package]
+name = "nh-evidence-core"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "nh_evidence_core"
+path = "src/lib.rs"
+
+[dependencies]
+nh-contracts = { path = "../contracts" }

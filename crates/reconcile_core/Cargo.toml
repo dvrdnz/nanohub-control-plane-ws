@@ -1,0 +1,13 @@
+[package]
+name = "nh-reconcile-core"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "nh_reconcile_core"
+path = "src/lib.rs"
+
+[dependencies]
+nh-contracts = { path = "../contracts" }
+nh-policy-core = { path = "../policy_core_no_std" }
+nh-planner-core = { path = "../planner_core_no_std" }

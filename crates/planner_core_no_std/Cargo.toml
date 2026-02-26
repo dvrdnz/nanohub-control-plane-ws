@@ -1,0 +1,11 @@
+[package]
+name = "nh-planner-core"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "nh_planner_core"
+path = "src/lib.rs"
+
+[dependencies]
+nh-contracts = { path = "../contracts" }
