@@ -18,3 +18,6 @@ default-members = ["apps/control_plane_app"]
 edition = "2024"
 version = "0.1.0"
 license = "MIT"
+authors = ["DVRDNZ <dvrdnz@online.de>"]
+homepage = "https://github.com/dvrdnz"
+repository = "https://github.com/dvrdnz/nanohub-control-plane-ws"
