@@ -1,4 +1,6 @@
-use nh_contracts::{DesiredEffect, ExecutionTarget, PlanStep, StepReport, StepStatus};
+use nh_contracts::{
+    DesiredEffect, ExecutionClass, ExecutionTarget, PlanStep, StepReport, StepStatus,
+};
 use nh_executor_core::RuntimeExecutor;
 
 #[derive(Debug, Default)]
@@ -6,7 +8,7 @@ pub struct PosixRuntime;
 
 impl RuntimeExecutor for PosixRuntime {
     fn can_execute(&self, target: &ExecutionTarget) -> bool {
-        target.class == "runtime" && target.identifier == "posix"
+        target.class == ExecutionClass::Runtime && target.identifier == "posix"
     }
 
     fn execute(&self, step: &PlanStep) -> StepReport {

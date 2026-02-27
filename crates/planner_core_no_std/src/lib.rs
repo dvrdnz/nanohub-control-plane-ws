@@ -6,7 +6,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use nh_contracts::{
     CapabilityClass, CapabilityKey, CapabilityRequirement, ControlSpec, DesiredEffect,
-    ExecutionTarget, Plan, PlanStep,
+    ExecutionClass, ExecutionTarget, Plan, PlanStep,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -93,7 +93,7 @@ fn deterministic_step_id(metadata: &PlanMetadata, effect: &DesiredEffect) -> u32
     let mut hash = FNV_OFFSET;
     hash = mix_bytes(hash, metadata.name.as_bytes());
     hash = mix_u32(hash, metadata.version);
-    hash = mix_bytes(hash, metadata.target.class.as_bytes());
+    hash = mix_byte(hash, execution_class_code(metadata.target.class));
     hash = mix_bytes(hash, metadata.target.identifier.as_bytes());
     for requirement in &metadata.requires {
         hash = mix_capability_requirement(hash, requirement);
@@ -143,6 +143,12 @@ const fn capability_class_code(class: CapabilityClass) -> u8 {
     }
 }
 
+const fn execution_class_code(class: ExecutionClass) -> u8 {
+    match class {
+        ExecutionClass::Runtime => 1,
+    }
+}
+
 fn mix_u32(mut hash: u32, value: u32) -> u32 {
     for byte in value.to_le_bytes() {
         hash = mix_byte(hash, byte);
@@ -168,7 +174,9 @@ extern crate std;
 mod tests {
     use super::*;
     use alloc::vec;
-    use nh_contracts::{CapabilityClass, CapabilityRequirement, DesiredEffect, ExecutionTarget};
+    use nh_contracts::{
+        CapabilityClass, CapabilityRequirement, DesiredEffect, ExecutionClass, ExecutionTarget,
+    };
 
     fn key(class: CapabilityClass, name: &str) -> CapabilityKey {
         CapabilityKey::new(class, name)
@@ -178,7 +186,7 @@ mod tests {
         PlanMetadata {
             name: String::from("runtime-bootstrap"),
             version: 1,
-            target: ExecutionTarget::new("runtime", "python"),
+            target: ExecutionTarget::new(ExecutionClass::Runtime, "python"),
             requires: vec![
                 CapabilityRequirement::present(key(CapabilityClass::Shell, "posix")),
                 CapabilityRequirement::present(key(CapabilityClass::Shell, "posix")),

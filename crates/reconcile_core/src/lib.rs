@@ -108,7 +108,7 @@ mod tests {
     use alloc::vec;
     use nh_contracts::{
         CapabilityClass, CapabilityKey, CapabilityRequirement, EvidenceMeta, EvidenceSource,
-        ExecutionTarget, Fact, FactValue,
+        ExecutionClass, ExecutionTarget, Fact, FactValue,
     };
 
     fn key(class: CapabilityClass, name: &str) -> CapabilityKey {
@@ -135,7 +135,11 @@ mod tests {
             "python",
         )));
 
-        let mut spec = ControlSpec::new("bootstrap", 1, ExecutionTarget::new("runtime", "python"));
+        let mut spec = ControlSpec::new(
+            "bootstrap",
+            1,
+            ExecutionTarget::new(ExecutionClass::Runtime, "python"),
+        );
         spec.goal.push(CapabilityRequirement::present(key(
             CapabilityClass::Runtime,
             "python",
@@ -165,7 +169,11 @@ mod tests {
             "pip",
         )));
 
-        let mut spec = ControlSpec::new("bootstrap", 1, ExecutionTarget::new("runtime", "python"));
+        let mut spec = ControlSpec::new(
+            "bootstrap",
+            1,
+            ExecutionTarget::new(ExecutionClass::Runtime, "python"),
+        );
         spec.requires = policy.required.clone();
         spec.goal = vec![
             CapabilityRequirement::present(key(CapabilityClass::Runtime, "python")),
@@ -193,7 +201,11 @@ mod tests {
             "python",
         )));
 
-        let mut spec = ControlSpec::new("bootstrap", 1, ExecutionTarget::new("runtime", "python"));
+        let mut spec = ControlSpec::new(
+            "bootstrap",
+            1,
+            ExecutionTarget::new(ExecutionClass::Runtime, "python"),
+        );
         spec.requires = policy.required.clone();
         spec.goal = vec![
             CapabilityRequirement::present(key(CapabilityClass::Runtime, "python")),
@@ -221,7 +233,11 @@ mod tests {
             "python",
         )));
 
-        let mut spec = ControlSpec::new("bootstrap", 1, ExecutionTarget::new("runtime", "python"));
+        let mut spec = ControlSpec::new(
+            "bootstrap",
+            1,
+            ExecutionTarget::new(ExecutionClass::Runtime, "python"),
+        );
         spec.requires = policy.required.clone();
         spec.goal = vec![CapabilityRequirement::absent(key(
             CapabilityClass::PackageManager,
@@ -260,7 +276,11 @@ mod tests {
             "python",
         )));
 
-        let mut spec = ControlSpec::new("bootstrap", 1, ExecutionTarget::new("runtime", "python"));
+        let mut spec = ControlSpec::new(
+            "bootstrap",
+            1,
+            ExecutionTarget::new(ExecutionClass::Runtime, "python"),
+        );
         spec.requires = policy.required.clone();
         spec.goal = vec![CapabilityRequirement::present(key(
             CapabilityClass::PackageManager,

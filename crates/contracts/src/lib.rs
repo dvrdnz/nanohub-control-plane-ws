@@ -162,16 +162,29 @@ pub enum Decision {
     InsufficientEvidence,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ExecutionClass {
+    Runtime,
+}
+
+impl ExecutionClass {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Runtime => "runtime",
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct ExecutionTarget {
-    pub class: String,
+    pub class: ExecutionClass,
     pub identifier: String,
 }
 
 impl ExecutionTarget {
-    pub fn new(class: impl Into<String>, identifier: impl Into<String>) -> Self {
+    pub fn new(class: ExecutionClass, identifier: impl Into<String>) -> Self {
         Self {
-            class: class.into(),
+            class,
             identifier: identifier.into(),
         }
     }

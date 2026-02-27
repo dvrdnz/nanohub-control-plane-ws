@@ -1,4 +1,6 @@
-use nh_contracts::{DesiredEffect, ExecutionTarget, PlanStep, StepReport, StepStatus};
+use nh_contracts::{
+    DesiredEffect, ExecutionClass, ExecutionTarget, PlanStep, StepReport, StepStatus,
+};
 use nh_executor_core::RuntimeExecutor;
 
 #[derive(Debug, Default)]
@@ -6,7 +8,7 @@ pub struct PythonRuntime;
 
 impl RuntimeExecutor for PythonRuntime {
     fn can_execute(&self, target: &ExecutionTarget) -> bool {
-        target.class == "runtime" && target.identifier == "python"
+        target.class == ExecutionClass::Runtime && target.identifier == "python"
     }
 
     fn execute(&self, step: &PlanStep) -> StepReport {

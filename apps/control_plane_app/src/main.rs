@@ -1,5 +1,6 @@
 use nh_contracts::{
-    CapabilityClass, CapabilityKey, CapabilityRequirement, ControlSpec, ExecutionTarget, FactSet,
+    CapabilityClass, CapabilityKey, CapabilityRequirement, ControlSpec, ExecutionClass,
+    ExecutionTarget, FactSet,
 };
 use nh_evidence_core::EvidenceGate;
 use nh_executor_core::{RuntimeExecutor, execute_plan};
@@ -36,7 +37,7 @@ fn main() {
     let mut spec = ControlSpec::new(
         "runtime-bootstrap",
         1,
-        ExecutionTarget::new("runtime", "python"),
+        ExecutionTarget::new(ExecutionClass::Runtime, "python"),
     );
     spec.requires = policy_input.required.clone();
     spec.goal = vec![

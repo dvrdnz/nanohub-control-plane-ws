@@ -26,7 +26,8 @@ pub fn execute_plan(plan: &Plan, executors: &[&dyn RuntimeExecutor]) -> Executio
                 status: StepStatus::Failed,
                 message: format!(
                     "no runtime executor for target class='{}' identifier='{}'",
-                    step.target.class, step.target.identifier
+                    step.target.class.as_str(),
+                    step.target.identifier
                 ),
             }
         };
@@ -57,13 +58,13 @@ pub fn execute_plan(plan: &Plan, executors: &[&dyn RuntimeExecutor]) -> Executio
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nh_contracts::{CapabilityClass, CapabilityKey, DesiredEffect, PlanStep};
+    use nh_contracts::{CapabilityClass, CapabilityKey, DesiredEffect, ExecutionClass, PlanStep};
 
     struct DummyRuntime;
 
     impl RuntimeExecutor for DummyRuntime {
         fn can_execute(&self, target: &ExecutionTarget) -> bool {
-            target.class == "runtime" && target.identifier == "python"
+            target.class == ExecutionClass::Runtime && target.identifier == "python"
         }
 
         fn execute(&self, step: &PlanStep) -> StepReport {
@@ -80,7 +81,7 @@ mod tests {
         let mut plan = Plan::new("t", 1);
         plan.push_step(PlanStep {
             id: 1,
-            target: ExecutionTarget::new("runtime", "shell"),
+            target: ExecutionTarget::new(ExecutionClass::Runtime, "shell"),
             requires: vec![],
             effect: DesiredEffect::CapabilityPresent(CapabilityKey::new(
                 CapabilityClass::Shell,
